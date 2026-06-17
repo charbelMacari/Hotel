@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Hotel Belmont Menu</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:#1b1b1b;
+      color:white;
+
+      /* prevents navbar from covering content */
+      padding-top:90px;
+    }
+
+    /* =========================
+       MODERN PINNED NAVBAR
+    ========================= */
+
+    .navbar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+
+      z-index:1000;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      gap:14px;
+
+      padding:16px 20px;
+
+      background:rgba(20,20,20,0.88);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 5px 20px rgba(0,0,0,0.4);
+
+      overflow-x:auto;
+      overflow-y:hidden;
+      white-space:nowrap;
+
+      scrollbar-width:none;
+    }
+
+    .navbar::-webkit-scrollbar{
+      display:none;
+    }
+
+    .navbar a{
+      position:relative;
+
+      color:white;
+      text-decoration:none;
+
+      font-size:15px;
+      font-weight:600;
+      letter-spacing:0.5px;
+
+      padding:8px 14px;
+      border-radius:8px;
+
+      transition:0.3s ease;
+
+      flex-shrink:0;
+    }
+
+    .navbar a::after{
+      content:"";
+      position:absolute;
+      left:12px;
+      bottom:4px;
+
+      width:0%;
+      height:2px;
+
+      background:#f5c16c;
+
+      transition:0.3s ease;
+    }
+
+    .navbar a:hover::after{
+      width:calc(100% - 24px);
+    }
+
+    .navbar a:hover{
+      color:#f5c16c;
+      background:rgba(255,255,255,0.05);
+    }
+
+    .navbar a.active{
+      color:#f5c16c;
+    }
+
+    /* =========================
+       MENU SECTION
+    ========================= */
+
+    .menu-section{
+      background:url('images/photo13.jpeg') center/cover no-repeat;
+      padding:60px 20px;
+    }
+
+    .menu-box{
+      max-width:1100px;
+      margin:auto;
+      background:rgba(75,72,71,0.75);
+      backdrop-filter:blur(8px);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+      margin-bottom:50px;
+    }
+
+    /* IMAGE HEADER */
+
+    .category-header{
+      position:relative;
+      height:320px;
+      overflow:hidden;
+    }
+
+    .category-header img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      transition:0.5s;
+    }
+
+    .category-header:hover img{
+      transform:scale(1.05);
+    }
+
+    .category-header::after{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.35);
+    }
+
+    .category-title{
+      position:absolute;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(0,0,0,0.6);
+      padding:12px 28px;
+      border-radius:10px;
+      font-size:clamp(24px,5vw,38px);
+      font-weight:bold;
+      letter-spacing:2px;
+      z-index:2;
+    }
+
+    /* MENU ITEMS */
+
+    .menu-items{
+      padding:30px 20px;
+    }
+
+    .menu-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      padding:15px 0;
+      border-bottom:1px solid rgba(255,255,255,0.15);
+      font-size:22px;
+    }
+
+    .menu-item:last-child{
+      border-bottom:none;
+    }
+
+    .price{
+      color:#f5c16c;
+      font-weight:bold;
+      padding:5px 10px;
+      border-radius:6px;
+    }
+
+    /* DRINKS */
+
+    .drinks-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      padding:30px 20px;
+    }
+
+    .drink-column{
+      background:rgba(255,255,255,0.05);
+      border-radius:15px;
+      padding:20px;
+    }
+
+    .drink-heading{
+      text-align:center;
+      font-size:28px;
+      margin-bottom:20px;
+      color:#f5c16c;
+      letter-spacing:1px;
+    }
+
+    /* ALCOHOL */
+
+    .alcohol-section{
+      padding:20px;
+    }
+
+    .alcohol-table{
+      width:100%;
+      overflow-x:auto;
+      border-radius:15px;
+    }
+
+    .alcohol-row{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+      gap:10px;
+      padding:15px;
+      align-items:center;
+      text-align:center;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      background:rgba(255,255,255,0.04);
+    }
+
+    .alcohol-row:last-child{
+      border-bottom:none;
+    }
+
+    .alcohol-header{
+      background:#111111;
+      font-weight:bold;
+      color:#f5c16c;
+      font-size:18px;
+    }
+
+    .alcohol-row span{
+      font-size:18px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      body{
+        padding-top:80px;
+      }
+
+      .navbar{
+        justify-content:flex-start;
+        padding:14px 10px;
+        gap:8px;
+      }
+
+      .navbar a{
+        font-size:13px;
+        padding:8px 10px;
+      }
+
+      .category-header{
+        height:220px;
+      }
+
+      .menu-item{
+        font-size:18px;
+      }
+
+      .drinks-container{
+        grid-template-columns:1fr;
+        gap:20px;
+        padding:20px 15px;
+      }
+
+      .drink-heading{
+        font-size:22px;
+      }
+
+      .alcohol-row{
+        grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;
+        font-size:14px;
+        padding:10px;
+      }
+
+      .alcohol-row span{
+        font-size:14px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <a href="#breakfast">BREAKFAST</a>
+    <a href="#mazza">MAZZA</a>
+    <a href="#sandwiches">SANDWICHES</a>
+    <a href="#bbq">MASHAWI</a>
+    <a href="#platters">PLATTERS</a>
+    <a href="#pizza">PIZZA</a>
+    <a href="#desserts">DESSERTS</a>
+    <a href="#drinks">BEVERAGES</a>
+     <a href="#arguile">ARGUILE</a>
+    <a href="index.html" class="home-btn"> HOME</a>
+  </div>
+  
+<!-- BREAKFAST -->
+  <section class="menu-section" id="breakfast">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src="images/breakfast.jpeg" alt="">
+        <div class="category-title">BREAKFAST</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>ترويقة لبنانية</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>منقوشة جبنة</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>منقوشة زعتر</span>
+          <span class="price">3 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>منقوشة شنكليش</span>
+          <span class="price">3.5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>منقوشة جبنة و جانبون</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>منقوشة زعتر مع جبنة</span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>بيض مقلة</span>
+          <span class="price">5 $</span>
+        </div>
+
+        
+    </div>
+  </section>
+
+  <!-- MAZZA -->
+  <section class="menu-section" id="mazza">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src='images/mezza2.jpeg' alt="">
+        <div class="category-title">MAZZA</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>صحن كبيس</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>صحن خضرة</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>لبنة</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>لبنة بتوم</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>حمص</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>حمص باللحمة</span>
+          <span class="price">7 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>متبل</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>محمرة بازنجان</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>بازنجان راهب</span>
+          <span class="price">5 $</span>
+        </div>
+
+
+        <div class="menu-item">
+          <span>شنكليش</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span> جبنة بلدي</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>جبنة ضرفية</span>
+          <span class="price">8 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>روكا+زعتر+بقلة</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>تبولة</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>فتوش</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>بطاطا</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>بطاطا مع كزبرة</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>بطاطا مشوية</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>مقانق</span>
+          <span class="price">7 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>سجق</span>
+          <span class="price">7 $</span>
+        </div>
+
+
+        <div class="menu-item">
+          <span>معجنات</span>
+          <span class="price">8 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نية</span>
+          <span class="price">8 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>تابلة</span>
+          <span class="price">8 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>رأس عصفور</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>سودة دجاج</span>
+          <span class="price">7 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>كفتة مع دبس الرمان</span>
+          <span class="price">7 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>حلوم مشوي</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ورق عنب</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>صفيحة</span>
+          <span class="price">8 $</span>
+        </div>
+
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section class="menu-section" id="sandwiches">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src='images/photo7.jpeg' alt="">
+        <div class="category-title">SANDWICHES</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>ساندويش بطاطا</span>
+          <span class="price">3 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش كفتة</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش طاووق</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش لحمة</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش دجاج</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش مقانق</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش جبنة</span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش لبنة</span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ساندويش جبنة و جامبون</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Submarine</span>
+          <span class="price">7 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Cheese burger</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Chicken burger</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Hamburger</span>
+          <span class="price">5 $</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BBQ -->
+  <section class="menu-section" id="bbq">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src="images/mashawi.webp" alt="">
+        <div class="category-title">MASHAWI</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>قرص شحمة</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>قرص لحمة</span>
+          <span class="price">8 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>دقة مشوية</span>
+          <span class="price">9 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>فروج مشوي</span>
+          <span class="price">15 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نص فروج مشوي</span>
+          <span class="price">8 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>كيلو طاووق</span>
+          <span class="price">20 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نصف كيلو طاووق</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>كيلو لحمة</span>
+          <span class="price">40 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نصف كيلو لحمة</span>
+          <span class="price">20 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>كيلو كفتة</span>
+          <span class="price">30 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نصف كيلو كفتة</span>
+          <span class="price">15 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>كيلو مشاوي مشكل</span>
+          <span class="price">35 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نصف كيلو مشاوي مشكل</span>
+          <span class="price">18 $</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PLATTERS -->
+  <section class="menu-section" id="platters">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src="images/plat du jour.jpeg" alt="">
+        <div class="category-title">PLATTERS</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>صحن لحمة</span>
+          <span class="price">12 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>صحن كفتة</span>
+          <span class="price">11 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>صحن طاووق</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Chicken Escalope</span>
+          <span class="price">14 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Bajaxi</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Steak Au Poivre</span>
+          <span class="price">16 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Hamburger Plate</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Chickenburger Plate</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Chicken Nuggets Plate</span>
+          <span class="price">12 $</span>
+        </div>
+
+
+    </div>
+  </section>
+
+  <!-- PIZZA -->
+  <section class="menu-section" id="pizza">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src="images/pizza1.webp" alt="">
+        <div class="category-title">PIZZA</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>Normal</span>
+          <span class="price">12 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Pepperoni</span>
+          <span class="price">12 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Vegetarian</span>
+          <span class="price">12 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Margherita</span>
+          <span class="price">10 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>Sojok</span>
+          <span class="price">12 $</span>
+        </div>
+
+        
+    </div>
+  </section>
+
+  <!-- Desserts -->
+  <section class="menu-section" id="desserts">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src='images/sahlab.jpeg' alt="">
+        <div class="category-title">DESSERTS&ICECREAM</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>SABLE VANILLE </span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>SABLE CHOCOLAT</span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ICE CREAM (1SCOOP) </span>
+          <span class="price">1.50 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>CHOCOLAT MOU LARGE </span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>CHOCOLAT MOU Small </span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>FRAISE MOU LARGE </span>
+          <span class="price">6 $</span>
+        </div>
+
+
+        <div class="menu-item">
+          <span>FRAISE MOU Small </span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>سحلب</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>ليالي لبنان</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>كيك</span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>صحن فواكه صغير</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>صحن فواكه كبير</span>
+          <span class="price">8 $</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+<!-- DRINKS -->
+<!-- DRINKS -->
+<section class="menu-section" id="drinks">
+  <div class="menu-box">
+
+    <!-- HEADER -->
+    <div class="category-header">
+      <img src="images/drinks.jpeg" alt="">
+      <div class="category-title">BEVERAGES</div>
+    </div>
+
+    <div class="drinks-container">
+
+      <!-- HOT DRINKS -->
+      <div class="drink-column">
+
+        <h2 class="drink-heading">HOT DRINKS</h2>
+
+        <div class="menu-item">
+          <span>اسبريسو</span>
+          <span class="price">2 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>قهوة تركي</span>
+          <span class="price">2 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نسكافيه</span>
+          <span class="price">3.5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>شاي</span>
+          <span class="price">3 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>زهورات</span>
+          <span class="price">3 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>شوكولا شو</span>
+          <span class="price">3.5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>كابوتشينو</span>
+          <span class="price">3.5 $</span>
+        </div>
+
+      </div>
+
+      <!-- COLD DRINKS -->
+      <div class="drink-column">
+
+        <h2 class="drink-heading">COLD DRINKS</h2>
+
+        <div class="menu-item">
+          <span>مياه صغير</span>
+          <span class="price">1.5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>مياه كبيرة</span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>عصير طازج</span>
+          <span class="price">4 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>سوفت درينك</span>
+          <span class="price">3 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>بيرة</span>
+          <span class="price">3 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>بيرة بدون كحول</span>
+          <span class="price">3 $</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ALCOHOL -->
+    <div class="alcohol-section">
+
+      <h2 class="drink-heading alcohol-title">ALCOHOL</h2>
+
+      <div class="alcohol-table">
+
+        <div class="alcohol-row alcohol-header">
+          <span>Drink</span>
+          <span>Glass</span>
+          <span>1/4</span>
+          <span>1/2</span>
+          <span>Bottle</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>ويسكي احمر</span>
+          <span>5$</span>
+          <span>-</span>
+          <span>20$</span>
+          <span>30$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>ويسكي اسود</span>
+          <span>7$</span>
+          <span>-</span>
+          <span>25$</span>
+          <span>40$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Glenfiddich</span>
+          <span>8$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>60$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Chivas</span>
+          <span>6$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>45$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>عرق</span>
+          <span>4.5$</span>
+          <span>8$</span>
+          <span>15$</span>
+          <span>25$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Vodka</span>
+          <span>6$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>30$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Gin</span>
+          <span>6$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>35$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ksara Red</span>
+          <span>5$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>17$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ksara Rose</span>
+          <span>5$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>17$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ksara Sunset</span>
+          <span>5$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>20$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ixir Altitude Red</span>
+          <span>6$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>24$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ixir Altitude Rose</span>
+          <span>5$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>25$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ixir Altitude White</span>
+          <span>6$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>23$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ixir Grand Reserve Red</span>
+          <span>7$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>36$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ixir Grand Reserve Rose</span>
+          <span>7$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>30$</span>
+        </div>
+
+        <div class="alcohol-row">
+          <span>Ixir Grand Reserve White</span>
+          <span>7$</span>
+          <span>-</span>
+          <span>-</span>
+          <span>35$</span>
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+  <!-- ARGUILE -->
+  <section class="menu-section" id="arguile">
+    <div class="menu-box">
+
+      <div class="category-header">
+        <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="category-title">ARGUILE</div>
+      </div>
+
+      <div class="menu-items">
+
+        <div class="menu-item">
+          <span>تعباية</span>
+          <span class="price">5 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>معسل</span>
+          <span class="price">7 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>تركي</span>
+          <span class="price">6 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>عجمي</span>
+          <span class="price">8 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>أصفهاني</span>
+          <span class="price">8 $</span>
+        </div>
+
+
+        <div class="menu-item">
+          <span>تغيير راس</span>
+          <span class="price">3 $</span>
+        </div>
+
+        <div class="menu-item">
+          <span>نبريش بلاستيك</span>
+          <span class="price">1 $</span>
+        </div>
+        
+    </div>
+  </section>
+</body>
+</html>

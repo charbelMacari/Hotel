@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Room Details</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:white;
+      color:#b30000;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+      width:100%;
+      padding:20px 80px;
+      background:white;
+      border-bottom:1px solid #ddd;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#b30000;
+    }
+
+    nav a{
+      color:#b30000;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:black;
+    }
+
+    /* ================= ROOM DETAILS ================= */
+
+    .room-details{
+      max-width:1200px;
+      margin:auto;
+      padding:80px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .room-image img{
+      width:100%;
+      border-radius:15px;
+      height:500px;
+      object-fit:cover;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .room-info h1{
+      font-size:50px;
+      margin-bottom:20px;
+      color:#b30000;
+    }
+
+    .room-info p{
+      font-size:18px;
+      color:#555;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .price{
+      display:block;
+      font-size:30px;
+      font-weight:700;
+      color:#b30000;
+      margin-bottom:30px;
+    }
+
+    .features{
+      margin-bottom:30px;
+    }
+
+    .features li{
+      margin-bottom:12px;
+      color:#555;
+      font-size:17px;
+    }
+
+    .book-btn{
+      padding:15px 40px;
+      border:none;
+      background:#b30000;
+      color:white;
+      font-size:18px;
+      font-weight:600;
+      border-radius:5px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .book-btn:hover{
+      background:black;
+      transform:scale(1.03);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:900px){
+
+      nav{
+        padding:20px;
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .room-details{
+        grid-template-columns:1fr;
+        padding:40px 20px;
+      }
+
+      .room-info h1{
+        font-size:38px;
+      }
+
+      .room-image img{
+        height:350px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav>
+
+    <div class="logo">
+      Hotel Belmont
+    </div>
+
+    <a href="sfloor.html">
+      ← Back to Rooms
+    </a>
+
+  </nav>
+
+  <!-- ================= ROOM DETAILS ================= -->
+
+  <section class="room-details">
+
+    <!-- ROOM IMAGE -->
+
+    <div class="room-image">
+
+      <img
+        src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop"
+        alt="Room Image"
+      >
+
+    </div>
+
+    <!-- ROOM INFO -->
+
+    <div class="room-info">
+
+      <h1>
+        Royal Suite
+      </h1>
+
+      <p>
+        Enjoy a luxury experience in our Royal Suite with elegant
+        furniture, king-size bed, private balcony, and premium services.
+        Perfect for couples and families looking for comfort and relaxation.
+      </p>
+
+      <span class="price">
+        $350 / Night
+      </span>
+
+      <ul class="features">
+
+        <li>✔ King Size Bed</li>
+
+        <li>✔ Free Wi-Fi</li>
+
+        <li>✔ Balcony with Mountain View</li>
+
+        <li>✔ Smart TV</li>
+
+        <li>✔ Luxury Bathroom</li>
+
+        <li>✔ Air Conditioning</li>
+
+      </ul>
+
+      <button class="book-btn">
+        Book Now
+      </button>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
